@@ -20,5 +20,5 @@ Repository = "https://github.com/liaowu-boos/ComfyUI-MiniMaxH3-SafeSageAttention
 "Bug Tracker" = "https://github.com/liaowu-boos/ComfyUI-MiniMaxH3-SafeSageAttention/issues"
 
 [tool.comfy]
-PublisherId = "liaowu-boos"
+PublisherId = "liaowu"
 DisplayName = "MiniMax H3 Sage Safe"

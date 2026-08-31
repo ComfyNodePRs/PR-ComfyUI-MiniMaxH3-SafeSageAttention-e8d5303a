@@ -1,0 +1,16 @@
+MiniMax H3 Sage Safe
+Copyright (C) 2026 liaowu
+
+The MiniMax H3 attention scheduling in safe_sageattention.py is adapted from:
+
+  ComfyUI-KJNodes
+  Copyright (C) its contributors, including kijai
+  https://github.com/kijai/ComfyUI-KJNodes
+  License: GNU General Public License version 3
+
+This companion package does not distribute SageAttention CUDA/Triton kernels.
+It resolves and calls the user's existing ComfyUI-KJNodes and SageAttention
+installation at runtime.
+
+Related upstream fix:
+  https://github.com/kijai/ComfyUI-KJNodes/pull/748

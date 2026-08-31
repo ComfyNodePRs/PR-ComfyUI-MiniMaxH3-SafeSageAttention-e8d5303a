@@ -1,0 +1,16 @@
+.github/
+tests/
+benchmarks/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+*.mp4
+*.zip
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+output/
+input/
+temp/

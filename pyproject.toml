@@ -1,0 +1,24 @@
+[project]
+name = "minimax-h3-sage-safe"
+version = "0.1.0"
+description = "An isolated SM89 safety patch for MiniMax H3 long-sequence SageAttention."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [
+    {name = "liaowu"},
+]
+dependencies = []
+classifiers = [
+    "Operating System :: POSIX :: Linux",
+    "Environment :: GPU :: NVIDIA CUDA",
+    "Programming Language :: Python :: 3",
+]
+
+[project.urls]
+Repository = "https://github.com/liaowu-boos/ComfyUI-MiniMaxH3-SafeSageAttention"
+"Bug Tracker" = "https://github.com/liaowu-boos/ComfyUI-MiniMaxH3-SafeSageAttention/issues"
+
+[tool.comfy]
+PublisherId = "liaowu-boos"
+DisplayName = "MiniMax H3 Sage Safe"

@@ -54,7 +54,7 @@ git clone https://github.com/liaowu-boos/ComfyUI-MiniMaxH3-SafeSageAttention.git
 
 然后完整重启 ComfyUI。这个包没有额外的 pip 依赖，也不会替你安装或修改 PyTorch、SageAttention、Triton、KJNodes。
 
-### 部署到同事机器
+### 手动安装并与 KJNodes 共存
 
 目标机的 `custom_nodes` 下应同时保留两个并列目录：
 
@@ -63,9 +63,9 @@ custom_nodes/ComfyUI-KJNodes/
 custom_nodes/ComfyUI-MiniMaxH3-SafeSageAttention/
 ```
 
-不要覆盖、删除或直接改写同事机器上的 KJNodes；本包不是 KJNodes 的替代品。复制或 clone 本包后必须完整停止并重启 ComfyUI，仅刷新网页不够。本轮验证使用 KJNodes `3f200542`；其他版本会在运行时检查所需私有符号，不兼容时明确报错。
+不要覆盖、删除或直接改写已有的 KJNodes 安装；本包不是 KJNodes 的替代品。复制或 clone 本包后必须完整停止并重启 ComfyUI，仅刷新网页不够。本轮验证使用 KJNodes `3f200542`；其他版本会在运行时检查所需私有符号，不兼容时明确报错。
 
-手工部署和同事使用不需要 Comfy Registry Key。Registry Key 只用于发布者上传节点，请将它保存为 GitHub Actions Secret，不要写进工作流、源码或聊天记录。
+手动安装和运行本节点不需要 Comfy Registry Key。Registry Key 只用于发布者上传节点，请将它保存为 GitHub Actions Secret，不要写进工作流、源码或提交到仓库。
 
 ## 工作流接法
 

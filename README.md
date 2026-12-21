@@ -2,7 +2,7 @@
 
 Guard against gray or noisy final frames in long MiniMax H3 renders on NVIDIA SM89 GPUs. This companion node works alongside KJNodes and affects only the workflows that use it.
 
-[Quick start](#quick-start) · [Example workflow](examples/minimax_h3_1080_safe_workflow.json) · [Chinese guide](README.zh-CN.md) · [Report an issue](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/issues)
+[Quick start](#quick-start) · [Example workflow](examples/minimax_h3_1080_safe_workflow.json) · [Chinese guide](README.zh-CN.md) · [Join Discord](https://discord.gg/p4U8vnY5ET) · [Report an issue](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/issues)
 
 ![In the recorded 362-frame render, the original run ended with 44 gray frames. The patched run had none in that interval.](./overview.svg)
 

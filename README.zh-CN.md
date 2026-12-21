@@ -1,6 +1,6 @@
 # MiniMax H3 Sage Safe
 
-[English](README.md) · [反馈问题](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/issues)
+[English](README.md) · [Discord 交流群](https://discord.gg/p4U8vnY5ET) · [反馈问题](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/issues)
 
 一个与 **ComfyUI-KJNodes 共存**的轻量伴生节点，用于修复 RTX 4090（SM89）运行 MiniMax H3 长序列 SageAttention 时可能出现的无报错画面损坏。
 

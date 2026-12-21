@@ -1,10 +1,26 @@
 # MiniMax H3 Safe SageAttention for ComfyUI
 
-Guard against gray or noisy final frames in long MiniMax H3 renders on NVIDIA SM89 GPUs. This companion node works alongside KJNodes and affects only the workflows that use it.
+![ComfyUI MiniMax H3 · NVIDIA SM89 · License GPL-3.0](https://cdn.jsdelivr.net/gh/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention@1f7ea05c503066188464e2098dd692662af56196/badges.svg)
 
-[Quick start](#quick-start) · [Example workflow](examples/minimax_h3_1080_safe_workflow.json) · [Chinese guide](README.zh-CN.md) · [Join Discord](https://discord.gg/p4U8vnY5ET) · [Report an issue](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/issues)
+A long MiniMax H3 render can finish without an error and still end in gray frames. This ComfyUI node guards against that failure on NVIDIA SM89 GPUs.
 
-![In the recorded 362-frame render, the original run ended with 44 gray frames. The patched run had none in that interval.](./overview.svg)
+[Quick start](#quick-start) · [Chinese guide](README.zh-CN.md) · [Join Discord](https://discord.gg/p4U8vnY5ET) · [Report an issue](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/issues)
+
+![Frame contrast in two runs. The FP32 decode diagnostic drops toward zero near the end while the safe patch run retains contrast.](https://cdn.jsdelivr.net/gh/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention@1f7ea05c503066188464e2098dd692662af56196/demo.gif)
+
+[Chart animation · 7.5 s MP4](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/blob/1f7ea05c503066188464e2098dd692662af56196/demo.mp4) · [Chart and frame data ZIP](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/archive/1f7ea05c503066188464e2098dd692662af56196.zip) · [Data for all 362 frames](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/blob/1f7ea05c503066188464e2098dd692662af56196/measurements.csv)
+
+The chart follows frames 218–361, counting from zero. Over the **last 44 frames**, grayscale standard deviation ranged from **3.45 to 5.40** in the FP32 decode diagnostic and **67.45 to 68.85** in the safe patch run.
+
+Each point measures the spread of 8-bit gray values within a frame. These are separate renders. The chart helps locate contrast loss, but it cannot isolate the effect of the patch or measure overall quality.
+
+## Workflow
+
+![The MODEL output of MiniMax H3 Safe SageAttention Patch connects directly to EasyCache.](https://cdn.jsdelivr.net/gh/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention@1f7ea05c503066188464e2098dd692662af56196/workflow.jpg)
+
+[Example model chain](examples/minimax_h3_1080_safe_workflow.json) · [Test configuration](#what-changed-in-the-test-render)
+
+Replace the original H3 patch just before **EasyCache**. Keep the upstream KJNodes attention node. Only workflows that use the new node change.
 
 ## Quick start
 

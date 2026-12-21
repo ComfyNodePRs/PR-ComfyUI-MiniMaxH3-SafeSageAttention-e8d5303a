@@ -1,12 +1,24 @@
-# MiniMax H3 Sage Safe
+# MiniMax H3 Safe SageAttention for ComfyUI
 
-[English](README.md) · [Discord 交流群](https://discord.gg/p4U8vnY5ET) · [反馈问题](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/issues)
+![ComfyUI MiniMax H3 · NVIDIA SM89 · License GPL-3.0](https://cdn.jsdelivr.net/gh/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention@1f7ea05c503066188464e2098dd692662af56196/badges.svg)
 
-一个与 **ComfyUI-KJNodes 共存**的轻量伴生节点，用于修复 RTX 4090（SM89）运行 MiniMax H3 长序列 SageAttention 时可能出现的无报错画面损坏。
+MiniMax H3 长视频渲染可能正常结束，最后几秒却变成灰屏。这个节点在 NVIDIA SM89 显卡上检查张量的内存访问范围，只影响接入它的工作流。
 
-![同一测试的最后 44 帧中，原输出 44 帧灰屏，修复后未见灰帧。](./overview.svg)
+[安装](#安装) · [English](README.md) · [Discord 交流群](https://discord.gg/p4U8vnY5ET) · [反馈问题](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/issues)
 
-它不会修改 KJNodes 文件，也不会覆盖 KJ 的原节点。只有接入本节点的工作流使用安全调度；其他工作流仍然使用原来的 KJNodes 节点。
+![两次渲染的逐帧灰度标准差。最后 44 帧，诊断片的曲线接近零，启用安全补丁的片段仍保留对比度。](https://cdn.jsdelivr.net/gh/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention@1f7ea05c503066188464e2098dd692662af56196/demo.gif)
+
+[曲线动画 · 7.5 秒 MP4](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/blob/1f7ea05c503066188464e2098dd692662af56196/demo.mp4) · [动画和逐帧数据 ZIP](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/archive/1f7ea05c503066188464e2098dd692662af56196.zip) · [下载全部 362 帧的数据](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/blob/1f7ea05c503066188464e2098dd692662af56196/measurements.csv)
+
+图中播放第 218 到 361 帧的数据，从 0 开始编号。最后 **44 帧**，FP32 解码诊断片的灰度标准差为 **3.45–5.40**，安全补丁输出为 **67.45–68.85**。两段视频来自不同渲染，曲线用于定位对比度骤降，不能单独证明画质提升。
+
+## 节点位置
+
+![MiniMax H3 Safe SageAttention Patch 的 MODEL 输出接到 EasyCache](https://cdn.jsdelivr.net/gh/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention@1f7ea05c503066188464e2098dd692662af56196/workflow.jpg)
+
+[打开示例工作流](examples/minimax_h3_1080_safe_workflow.json) · [完整接线说明](#工作流接法)
+
+保留上游的 `PathchSageAttentionKJ`，把原 H3 补丁替换为图中的安全节点。每条模型链只接一个 H3 补丁，原有 KJNodes 文件保持不变。
 
 ## 解决什么问题
 
@@ -109,7 +121,7 @@ LiaowuMiniMaxH3SafeSageAttentionPatch
 - 720P / 1.5 倍冷启动完整生成通过，耗时 `16:25`；
 - 在未修改、工作区干净的 KJNodes `3f200542` 上，1080P / 2.25 倍零缓存冷启动完整生成通过，耗时 `49:39`；
 - 1080P 输出为 `1088×1952 / 362 帧 / 24 fps / 15.08 秒`，全部帧可解码；
-- 原损坏输出从第 318 帧开始有 44 个灰色尾帧；最终输出对应的最后 44 帧没有灰帧，最低灰度标准差为 `63.29`；
+- 原始测试记录中，损坏输出的最后 44 帧变灰，最终输出在对应区间没有出现灰帧。上方曲线另取 FP32 解码诊断片和安全补丁输出，按每帧所有 8 位灰度像素计算总体标准差。
 - 撤回先前的 KJ 本地修复前后，两次独立节点 1080P 输出逐帧 `SSIM = 1.000000`；
 - 720P sampled latent 为 `34.55 MiB`，1080P 为 `81.33 MiB`，大小约为 `2.35×`，与 latent 空间网格从 `44×80` 增至 `68×122` 的元素比例 `2.3568×` 一致。这是分辨率增长的正常结果，不是 latent 保存损坏。
 

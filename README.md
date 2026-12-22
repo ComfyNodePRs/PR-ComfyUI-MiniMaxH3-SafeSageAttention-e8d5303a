@@ -1,10 +1,10 @@
 # MiniMax H3 Safe SageAttention for ComfyUI
 
-![ComfyUI MiniMax H3 · NVIDIA SM89 · License GPL-3.0](https://cdn.jsdelivr.net/gh/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention@1f7ea05c503066188464e2098dd692662af56196/badges.svg)
+[![English](https://cdn.jsdelivr.net/gh/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention@7b945658ac1449b8880b046bc386177fea293325/lang-en-active.svg)](#minimax-h3-safe-sageattention-for-comfyui "English") [![简体中文](https://cdn.jsdelivr.net/gh/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention@7b945658ac1449b8880b046bc386177fea293325/lang-zh.svg)](README.zh-CN.md#minimax-h3-的-sageattention-安全补丁 "切换到简体中文") &nbsp; ![ComfyUI MiniMax H3 · NVIDIA SM89 · License GPL-3.0](https://cdn.jsdelivr.net/gh/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention@1f7ea05c503066188464e2098dd692662af56196/badges.svg)
 
 A long MiniMax H3 render can finish without an error and still end in gray frames. This ComfyUI node guards against that failure on NVIDIA SM89 GPUs.
 
-[Quick start](#quick-start) · [Chinese guide](README.zh-CN.md) · [Join Discord](https://discord.gg/p4U8vnY5ET) · [Report an issue](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/issues)
+[Quick start](#quick-start) · [Join Discord](https://discord.gg/p4U8vnY5ET) · [Report an issue](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/issues)
 
 ![Frame contrast in two runs. The FP32 decode diagnostic drops toward zero near the end while the safe patch run retains contrast.](https://cdn.jsdelivr.net/gh/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention@1f7ea05c503066188464e2098dd692662af56196/demo.gif)
 

@@ -1,24 +1,24 @@
-# MiniMax H3 Safe SageAttention for ComfyUI
+# MiniMax H3 的 SageAttention 安全补丁
 
-![ComfyUI MiniMax H3 · NVIDIA SM89 · License GPL-3.0](https://cdn.jsdelivr.net/gh/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention@1f7ea05c503066188464e2098dd692662af56196/badges.svg)
+[![English](https://cdn.jsdelivr.net/gh/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention@7b945658ac1449b8880b046bc386177fea293325/lang-en.svg)](README.md#minimax-h3-safe-sageattention-for-comfyui "Switch to English") [![简体中文](https://cdn.jsdelivr.net/gh/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention@7b945658ac1449b8880b046bc386177fea293325/lang-zh-active.svg)](#minimax-h3-的-sageattention-安全补丁 "简体中文") &nbsp; ![ComfyUI MiniMax H3 · NVIDIA SM89 · 许可 GPL-3.0](https://cdn.jsdelivr.net/gh/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention@7b945658ac1449b8880b046bc386177fea293325/badges.zh-CN.svg)
 
 MiniMax H3 长视频渲染可能正常结束，最后几秒却变成灰屏。这个节点在 NVIDIA SM89 显卡上检查张量的内存访问范围，只影响接入它的工作流。
 
-[安装](#安装) · [English](README.md) · [Discord 交流群](https://discord.gg/p4U8vnY5ET) · [反馈问题](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/issues)
+[安装](#安装) · [Discord 交流群](https://discord.gg/p4U8vnY5ET) · [反馈问题](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/issues)
 
-![两次渲染的逐帧灰度标准差。最后 44 帧，诊断片的曲线接近零，启用安全补丁的片段仍保留对比度。](https://cdn.jsdelivr.net/gh/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention@1f7ea05c503066188464e2098dd692662af56196/demo.gif)
+![两次渲染的逐帧灰度标准差。最后 44 帧，诊断片的曲线接近零，启用安全补丁的片段仍保留对比度。](https://cdn.jsdelivr.net/gh/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention@7b945658ac1449b8880b046bc386177fea293325/demo.zh-CN.gif)
 
-[曲线动画 · 7.5 秒 MP4](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/blob/1f7ea05c503066188464e2098dd692662af56196/demo.mp4) · [动画和逐帧数据 ZIP](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/archive/1f7ea05c503066188464e2098dd692662af56196.zip) · [下载全部 362 帧的数据](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/blob/1f7ea05c503066188464e2098dd692662af56196/measurements.csv)
+[曲线动画 · 7.5 秒 MP4](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/blob/7b945658ac1449b8880b046bc386177fea293325/demo.zh-CN.mp4) · [动画和逐帧数据 ZIP](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/archive/7b945658ac1449b8880b046bc386177fea293325.zip) · [下载全部 362 帧的数据](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/blob/1f7ea05c503066188464e2098dd692662af56196/measurements.csv)
 
 图中播放第 218 到 361 帧的数据，从 0 开始编号。最后 **44 帧**，FP32 解码诊断片的灰度标准差为 **3.45–5.40**，安全补丁输出为 **67.45–68.85**。两段视频来自不同渲染，曲线用于定位对比度骤降，不能单独证明画质提升。
 
 ## 节点位置
 
-![MiniMax H3 Safe SageAttention Patch 的 MODEL 输出接到 EasyCache](https://cdn.jsdelivr.net/gh/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention@1f7ea05c503066188464e2098dd692662af56196/workflow.jpg)
+![MiniMax H3 安全注意力补丁的模型输出连接到 EasyCache 缓存。](https://cdn.jsdelivr.net/gh/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention@7b945658ac1449b8880b046bc386177fea293325/workflow.zh-CN.jpg)
 
-[打开示例工作流](examples/minimax_h3_1080_safe_workflow.json) · [完整接线说明](#工作流接法)
+[中文接线示例 JSON](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/blob/7b945658ac1449b8880b046bc386177fea293325/minimax-h3.zh-CN.json) · [完整接线说明](#工作流接法)
 
-保留上游的 `PathchSageAttentionKJ`，把原 H3 补丁替换为图中的安全节点。每条模型链只接一个 H3 补丁，原有 KJNodes 文件保持不变。
+保留上游的 `PathchSageAttentionKJ`，把原 H3 补丁替换为图中的「MiniMax H3 安全注意力补丁」（`MiniMax H3 Safe SageAttention Patch`）。每条模型链只接一个 H3 补丁，原有 KJNodes 文件保持不变。
 
 ## 解决什么问题
 
@@ -110,7 +110,7 @@ LiaowuMiniMaxH3SafeSageAttentionPatch
 
 720P 或其他原本稳定的工作流可以继续使用 KJ 原节点。本包不会改变 KJNodes 的全局函数、节点映射或其他工作流。
 
-可直接导入的最小接线示例位于 [`examples/minimax_h3_1080_safe_workflow.json`](examples/minimax_h3_1080_safe_workflow.json)。它只展示从 `UNETLoader` 到 `EasyCache` 的 MODEL 链，不包含视频、提示词、latent 包或保存节点，也不会携带本次测试素材。将这段 MODEL 链接入你自己的 MiniMax H3 工作流即可；示例中的 KJNodes 节点仍要求预先安装 KJNodes。
+可以导入[中文接线示例](https://github.com/liaowu-alex/ComfyUI-MiniMaxH3-SafeSageAttention/blob/7b945658ac1449b8880b046bc386177fea293325/minimax-h3.zh-CN.json)，也可以使用[英文原版](examples/minimax_h3_1080_safe_workflow.json)。两版都只展示从 `UNETLoader` 到 `EasyCache` 的 MODEL 链，不包含视频、提示词、latent 包或保存节点，也不会携带本次测试素材。将这段 MODEL 链接入你自己的 MiniMax H3 工作流即可；示例中的 KJNodes 节点仍要求预先安装 KJNodes。
 
 ## 显存与 GPU 验证
 
